@@ -1,0 +1,38 @@
+media:
+  input: images
+  output: /AF-GD-portfolio/images
+content:
+  - name: portfolio
+    label: Portfolio editor
+    type: file
+    path: data/portfolio.json
+    fields:
+      - { name: artist, label: Artist name, type: string }
+      - { name: role, label: Professional title, type: string }
+      - { name: location, type: string }
+      - { name: edition, type: string }
+      - { name: period, type: string }
+      - { name: intro, label: Introduction, type: text }
+      - { name: hero_image, label: Homepage artwork, type: image }
+      - { name: hero_alt, label: Homepage artwork description, type: string }
+      - { name: work_text, label: Work section introduction, type: text }
+      - { name: about, label: About me, type: text }
+      - { name: contact, label: Contact information (public), type: text }
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: description, type: text }
+          - { name: cover, label: Cover image, type: image }
+          - { name: cover_alt, label: Cover image description, type: string }
+          - name: sections
+            label: Project content blocks
+            type: object
+            list: true
+            fields:
+              - { name: heading, type: string }
+              - { name: text, type: text }
+              - { name: image, type: image }
+              - { name: alt, label: Image description, type: string }
