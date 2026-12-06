@@ -5,18 +5,22 @@
   "edition": "2026",
   "period": "2026–NOW",
   "intro": "Exploring ideas through visual design, illustration and typography. A collection of projects, experiments and creative explorations.",
+  "hero_image": "/AF-GD-portfolio/images/photo_5343738429705410700_y.jpg",
   "work_text": "Selected projects will appear here.",
   "about": "Al Forbes is a graphic design student exploring visual communication.",
   "contact": "Contact details coming soon.",
   "projects": [
     {
-      "title": "Graphic design"
+      "title": "Graphic design",
+      "cover": "/AF-GD-portfolio/images/photo_5219998948737624703_w.jpg"
     },
     {
-      "title": "Illustration"
+      "title": "Illustration",
+      "cover": "/AF-GD-portfolio/images/photo_5316724597242067430_y.jpg"
     },
     {
-      "title": "Typography"
+      "title": "Typography",
+      "cover": "/AF-GD-portfolio/images/photo_5262928667279566155_w.jpg"
     }
   ]
 }
