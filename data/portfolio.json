@@ -12,11 +12,40 @@
   "projects": [
     {
       "title": "Graphic design",
-      "cover": "/AF-GD-portfolio/images/photo_5219998948737624703_w.jpg"
+      "cover": "/AF-GD-portfolio/images/photo_5219998948737624703_w.jpg",
+      "sections": [
+        {
+          "heading": "2D design",
+          "text": "Selected works",
+          "image": "/AF-GD-portfolio/images/photo_5262928667279566155_w.jpg"
+        },
+        {
+          "heading": "Texture-focused design",
+          "image": "/AF-GD-portfolio/images/photo_5321526465172020185_w.jpg"
+        },
+        {
+          "heading": "Color inversion",
+          "image": "/AF-GD-portfolio/images/photo_5325686514660351547_w.jpg"
+        }
+      ]
     },
     {
-      "title": "Illustration",
-      "cover": "/AF-GD-portfolio/images/photo_5316724597242067430_y.jpg"
+      "title": "Pencil sketching",
+      "cover": "/AF-GD-portfolio/images/photo_5316724597242067430_y.jpg",
+      "sections": [
+        {
+          "heading": "Landscape ",
+          "image": "/AF-GD-portfolio/images/photo_5280625775076308572_y.jpg"
+        },
+        {
+          "heading": "Still life",
+          "image": "/AF-GD-portfolio/images/photo_5280819448036578290_y.jpg"
+        },
+        {
+          "heading": "Portraits",
+          "image": "/AF-GD-portfolio/images/photo_5343738429705410700_y.jpg"
+        }
+      ]
     },
     {
       "title": "Typography",
