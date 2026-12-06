@@ -1,0 +1,36 @@
+{
+  "edition": "2026",
+  "artist": "ALICE FORBES",
+  "role": "GRAPHIC DESIGNER",
+  "location": "BASED IN MICHIGAN, USA",
+  "period": "2026–NOW",
+  "intro": "Exploring ideas through visual design, illustration and typography. A collection of projects, experiments and creative explorations.",
+  "hero_image": "",
+  "hero_alt": "",
+  "work_text": "Selected projects will appear here.",
+  "about": "Alice Forbes is a graphic design student exploring visual communication.",
+  "contact": "Contact details coming soon.",
+  "projects": [
+    {
+      "title": "Graphic design",
+      "description": "",
+      "cover": "",
+      "cover_alt": "",
+      "sections": []
+    },
+    {
+      "title": "Illustration",
+      "description": "",
+      "cover": "",
+      "cover_alt": "",
+      "sections": []
+    },
+    {
+      "title": "Typography",
+      "description": "",
+      "cover": "",
+      "cover_alt": "",
+      "sections": []
+    }
+  ]
+}
