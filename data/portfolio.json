@@ -1,55 +1,134 @@
 {
-  "artist": "AL FORBES",
-  "role": "GRAPHIC DESIGNER",
-  "location": "BASED IN MICHIGAN, USA",
+  "artist": "Anel Forbes",
+  "role": "Graphic designer & published artist",
+  "location": "Michigan, USA",
   "edition": "2026",
   "period": "2026–NOW",
-  "intro": "Exploring ideas through visual design, illustration and typography. A collection of projects, experiments and creative explorations.",
+  "intro": "Exploring visual communication through publication design, illustration, typography and creative experimentation.",
   "hero_image": "/AF-GD-portfolio/images/photo_5343738429705410700_y.jpg",
-  "work_text": "Selected projects will appear here.",
-  "about": "Al Forbes is a graphic design student exploring visual communication.",
-  "contact": "Contact details coming soon.",
+  "hero_alt": "Green and violet painted study of a classical bust",
+  "work_text": "A collection of design projects, visual explorations and creative studies.",
+  "about": "I’m a graphic design student at Kellogg Community College in Michigan. My work explores typography, composition, illustration and visual storytelling.",
+  "contact": "",
   "projects": [
     {
-      "title": "Graphic design",
-      "cover": "/AF-GD-portfolio/images/photo_5219998948737624703_w.jpg",
+      "title": "Crime and Punishment",
+      "category": "Editorial & Publication Design",
+      "cover": "/AF-GD-portfolio/images/crime-cover.jpg",
+      "description": "Book jacket design for Fyodor Dostoevsky’s novel, combining classical typography and graphic illustration.",
       "sections": [
         {
-          "heading": "2D design",
-          "text": "Selected works",
-          "image": "/AF-GD-portfolio/images/photo_5262928667279566155_w.jpg"
+          "heading": "Spine",
+          "image": "/AF-GD-portfolio/images/crime-spine.jpg",
+          "alt": "Spine"
         },
         {
-          "heading": "Texture-focused design",
-          "image": "/AF-GD-portfolio/images/photo_5321526465172020185_w.jpg"
-        },
-        {
-          "heading": "Color inversion",
-          "image": "/AF-GD-portfolio/images/photo_5325686514660351547_w.jpg"
+          "heading": "Back cover",
+          "image": "/AF-GD-portfolio/images/crime-back.jpg",
+          "alt": "Back cover"
         }
-      ]
+      ],
+      "kind": "Academic"
     },
     {
-      "title": "Pencil sketching",
+      "title": "Maya Angelou — Poetry Book",
+      "category": "Editorial & Publication Design",
+      "cover": "/AF-GD-portfolio/images/poetry-cover.jpg",
+      "description": "A poetry booklet combining cover illustration, typography and interior page layout.",
+      "sections": [
+        {
+          "heading": "Interior spread",
+          "image": "/AF-GD-portfolio/images/poetry-spread.jpg",
+          "alt": "Interior spread"
+        }
+      ],
+      "kind": "Academic"
+    },
+    {
+      "title": "Vampire Blood",
+      "category": "Advertising & Marketing Design",
+      "cover": "/AF-GD-portfolio/images/vampire-blood.jpg",
+      "description": "A promotional poster concept for Bath & Body Works’ Vampire Blood fragrance, using Gothic typography and decorative framing.",
+      "sections": [],
+      "kind": "Academic / concept project"
+    },
+    {
+      "title": "Graphic Form & Symbol Studies",
+      "category": "Brand Identity & Visual Exploration",
+      "cover": "/AF-GD-portfolio/images/photo_5262928667279566155_w.jpg",
+      "description": "An exploration of two-dimensional graphic forms, contrast and positive and negative space.",
+      "sections": []
+    },
+    {
+      "title": "Pattern & Texture Studies",
+      "category": "Brand Identity & Visual Exploration",
+      "cover": "/AF-GD-portfolio/images/photo_5321526465172020185_w.jpg",
+      "description": "Explorations of visual texture, pattern and repetition.",
+      "sections": []
+    },
+    {
+      "title": "The Great Wave — Complementary Color Study",
+      "category": "Illustration & Visual Storytelling",
+      "cover": "/AF-GD-portfolio/images/kcc-postcard-front.jpg",
+      "description": "A complementary-color reinterpretation of Katsushika Hokusai’s The Great Wave off Kanagawa, selected from student submissions for publication by Kellogg Community College.",
+      "sections": [
+        {
+          "heading": "Original artwork",
+          "image": "/AF-GD-portfolio/images/photo_5325686514660351547_w.jpg",
+          "alt": "Original artwork"
+        },
+        {
+          "heading": "Published postcard — reverse",
+          "image": "/AF-GD-portfolio/images/kcc-postcard-back.jpg",
+          "alt": "Printed postcard reverse crediting Anel Forbes"
+        }
+      ],
+      "year": "2026",
+      "kind": "Academic",
+      "featured": true,
+      "recognition": "Kellogg Community College · KCC Postcard Project · November 2026. Published under the name Anel Forbes."
+    },
+    {
+      "title": "Immigration — A Visual Exploration",
+      "category": "Illustration & Visual Storytelling",
+      "cover": "/AF-GD-portfolio/images/immigration-painting.jpg",
+      "description": "A social-issues project exploring immigration through the symbolism of the Statue of Liberty, developed from an initial sketch into a painted composition.",
+      "sections": [
+        {
+          "heading": "Initial sketch",
+          "image": "/AF-GD-portfolio/images/immigration-sketch.jpg",
+          "alt": "Initial sketch"
+        }
+      ],
+      "kind": "Academic",
+      "status": "Work in progress"
+    },
+    {
+      "title": "Landscape Studies",
+      "category": "Sketchbook & Creative Explorations",
       "cover": "/AF-GD-portfolio/images/photo_5316724597242067430_y.jpg",
+      "description": "",
       "sections": [
         {
-          "heading": "Landscape ",
-          "image": "/AF-GD-portfolio/images/photo_5280625775076308572_y.jpg"
-        },
-        {
-          "heading": "Still life",
-          "image": "/AF-GD-portfolio/images/photo_5280819448036578290_y.jpg"
-        },
-        {
-          "heading": "Portraits",
-          "image": "/AF-GD-portfolio/images/photo_5343738429705410700_y.jpg"
+          "heading": "Landscape sketch",
+          "image": "/AF-GD-portfolio/images/photo_5280625775076308572_y.jpg",
+          "alt": "Landscape sketch"
         }
       ]
     },
     {
-      "title": "Typography",
-      "cover": "/AF-GD-portfolio/images/photo_5262928667279566155_w.jpg"
+      "title": "Still Life Studies",
+      "category": "Sketchbook & Creative Explorations",
+      "cover": "/AF-GD-portfolio/images/photo_5280819448036578290_y.jpg",
+      "description": "",
+      "sections": []
+    },
+    {
+      "title": "Portrait & Color Study",
+      "category": "Sketchbook & Creative Explorations",
+      "cover": "/AF-GD-portfolio/images/photo_5343738429705410700_y.jpg",
+      "description": "",
+      "sections": []
     }
   ]
 }
