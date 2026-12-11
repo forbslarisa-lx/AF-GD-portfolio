@@ -38,78 +38,96 @@ content:
   - name: contact
     type: text
     label: Public contact information (optional)
-  - name: projects
+  - name: hero_caption
+    label: Homepage artwork caption (optional)
+    type: string
+  - name: training
+    label: Art education (optional)
+    type: text
+  - name: categories
+    label: Categories — add, reorder or expand
     type: object
-    label: Projects
     list:
       collapsible:
         collapsed: true
         summary: '{title}'
-    description: Only title, category and cover image are required. Everything else
-      is optional.
+    description: Add a category, name it, and add projects inside. Empty categories
+      are hidden automatically. Drag categories to reorder.
     fields:
     - name: title
+      label: Category name
       type: string
-      label: Project title
       required: true
-    - name: category
-      type: select
-      label: Category
-      required: true
-      options:
-        values:
-        - Editorial & Publication Design
-        - Advertising & Marketing Design
-        - Brand Identity & Visual Exploration
-        - Illustration & Visual Storytelling
-        - Sketchbook & Creative Explorations
-    - name: cover
-      type: image
-      label: Cover image
-      required: true
-    - name: cover_alt
-      type: string
-      label: Cover image description (optional)
-    - name: cover_caption
-      type: string
-      label: Cover caption (optional)
     - name: description
-      type: text
       label: Short description (optional)
-    - name: year
-      type: string
-    - name: kind
-      type: string
-      label: Project type (optional)
-    - name: status
-      type: string
-      label: Status (optional)
-    - name: tools
-      type: string
-      label: Tools and techniques (optional)
-    - name: recognition
       type: text
-      label: Recognition or publication (optional)
-    - name: featured
+    - name: cover
+      label: Category cover (optional; defaults to first project)
+      type: image
+    - name: hidden
+      label: Hide category from public site
       type: boolean
-      label: Feature published work on homepage
       default: false
-    - name: sections
+    - name: projects
       type: object
-      label: Additional images and text (optional)
+      label: Projects
       list:
         collapsible:
           collapsed: true
-          summary: '{heading}'
+          summary: '{title}'
+      description: Only title and cover image are required. Everything else is optional.
       fields:
-      - name: heading
+      - name: title
         type: string
-      - name: image
+        label: Project title
+        required: true
+      - name: cover
         type: image
-      - name: alt
+        label: Cover image
+        required: true
+      - name: cover_alt
         type: string
-        label: Image description
-      - name: caption
+        label: Cover image description (optional)
+      - name: cover_caption
         type: string
-      - name: text
+        label: Cover caption (optional)
+      - name: description
         type: text
+        label: Short description (optional)
+      - name: year
+        type: string
+      - name: kind
+        type: string
+        label: Project type (optional)
+      - name: status
+        type: string
+        label: Status (optional)
+      - name: tools
+        type: string
+        label: Tools and techniques (optional)
+      - name: recognition
+        type: text
+        label: Recognition or publication (optional)
+      - name: featured
+        type: boolean
+        label: Feature published work on homepage
+        default: false
+      - name: sections
+        type: object
+        label: Additional images and text (optional)
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{heading}'
+        fields:
+        - name: heading
+          type: string
+        - name: image
+          type: image
+        - name: alt
+          type: string
+          label: Image description
+        - name: caption
+          type: string
+        - name: text
+          type: text
