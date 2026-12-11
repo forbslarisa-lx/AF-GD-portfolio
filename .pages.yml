@@ -2,37 +2,114 @@ media:
   input: images
   output: /AF-GD-portfolio/images
 content:
-  - name: portfolio
-    label: Portfolio editor
-    type: file
-    path: data/portfolio.json
+- name: portfolio
+  label: Portfolio editor
+  type: file
+  path: data/portfolio.json
+  fields:
+  - name: artist
+    type: string
+    label: Display name
+    required: true
+  - name: role
+    type: string
+    label: Professional title
+  - name: location
+    type: string
+  - name: edition
+    type: string
+  - name: period
+    type: string
+  - name: intro
+    type: text
+    label: Introduction
+  - name: hero_image
+    type: image
+    label: Homepage artwork
+  - name: hero_alt
+    type: string
+    label: Homepage image description
+  - name: work_text
+    type: text
+    label: Work introduction
+  - name: about
+    type: text
+    label: About me
+  - name: contact
+    type: text
+    label: Public contact information (optional)
+  - name: projects
+    type: object
+    label: Projects
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    description: Only title, category and cover image are required. Everything else
+      is optional.
     fields:
-      - { name: artist, label: Artist name, type: string }
-      - { name: role, label: Professional title, type: string }
-      - { name: location, type: string }
-      - { name: edition, type: string }
-      - { name: period, type: string }
-      - { name: intro, label: Introduction, type: text }
-      - { name: hero_image, label: Homepage artwork, type: image }
-      - { name: hero_alt, label: Homepage artwork description, type: string }
-      - { name: work_text, label: Work section introduction, type: text }
-      - { name: about, label: About me, type: text }
-      - { name: contact, label: Contact information (public), type: text }
-      - name: projects
-        label: Projects
-        type: object
-        list: true
-        fields:
-          - { name: title, type: string, required: true }
-          - { name: description, type: text }
-          - { name: cover, label: Cover image, type: image }
-          - { name: cover_alt, label: Cover image description, type: string }
-          - name: sections
-            label: Project content blocks
-            type: object
-            list: true
-            fields:
-              - { name: heading, type: string }
-              - { name: text, type: text }
-              - { name: image, type: image }
-              - { name: alt, label: Image description, type: string }
+    - name: title
+      type: string
+      label: Project title
+      required: true
+    - name: category
+      type: select
+      label: Category
+      required: true
+      options:
+        values:
+        - Editorial & Publication Design
+        - Advertising & Marketing Design
+        - Brand Identity & Visual Exploration
+        - Illustration & Visual Storytelling
+        - Sketchbook & Creative Explorations
+    - name: cover
+      type: image
+      label: Cover image
+      required: true
+    - name: cover_alt
+      type: string
+      label: Cover image description (optional)
+    - name: cover_caption
+      type: string
+      label: Cover caption (optional)
+    - name: description
+      type: text
+      label: Short description (optional)
+    - name: year
+      type: string
+    - name: kind
+      type: string
+      label: Project type (optional)
+    - name: status
+      type: string
+      label: Status (optional)
+    - name: tools
+      type: string
+      label: Tools and techniques (optional)
+    - name: recognition
+      type: text
+      label: Recognition or publication (optional)
+    - name: featured
+      type: boolean
+      label: Feature published work on homepage
+      default: false
+    - name: sections
+      type: object
+      label: Additional images and text (optional)
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{heading}'
+      fields:
+      - name: heading
+        type: string
+      - name: image
+        type: image
+      - name: alt
+        type: string
+        label: Image description
+      - name: caption
+        type: string
+      - name: text
+        type: text
