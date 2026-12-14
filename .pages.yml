@@ -145,6 +145,18 @@ content:
   - {name: secondary_photo, label: Second portrait (optional), type: image}
   - {name: secondary_alt, label: Second photo description, type: string}
   - {name: secondary_caption, label: Second photo caption (optional), type: string}
+  - name: additional_portraits
+    label: Additional portraits (optional)
+    description: Add as many personal photographs as you like. Drag items to reorder. Only the image is required.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{caption}'
+    fields:
+    - {name: image, label: Portrait, type: image, required: true}
+    - {name: alt, label: Image description (optional), type: string}
+    - {name: caption, label: Caption (optional), type: string}
   - name: milestones
     label: Creative journey highlights (optional)
     type: object

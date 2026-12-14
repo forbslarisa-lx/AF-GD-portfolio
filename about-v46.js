@@ -1,0 +1,20 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id), str=v=>typeof v==='string'?v.trim():'', make=(tag,value,cls)=>{const e=document.createElement(tag);if(value)e.textContent=value;if(cls)e.className=cls;return e;};
+const safe=v=>{const s=str(v).replace(/^\/?AF-GD-portfolio\//,'').replace(/^\//,'');return s.startsWith('images/')&&!s.split('/').includes('..')&&!/[\\?#]/.test(s)?s:'';};
+const get=async url=>{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('Data unavailable');return r.json();};
+function put(id,value){const e=$(id);e.textContent=str(value);return e;}
+function photo(id,src,alt,caption){const f=$(id),path=safe(src);f.replaceChildren();f.hidden=!path;if(!path)return;const im=make('img');im.alt=str(alt);im.decoding='async';im.loading=id==='portrait-one'?'eager':'lazy';im.addEventListener('error',()=>{f.hidden=true;},{once:true});f.append(im);if(str(caption))f.append(make('figcaption',str(caption)));im.src=path;}
+function additionalPhotos(items,name){
+  const grid=$('additional-portraits'),section=$('portraits-section');grid.replaceChildren();
+  for(const item of Array.isArray(items)?items:[]){
+    const path=safe(item?.image);if(!path)continue;
+    const f=make('figure',null,'about-photo'),im=make('img');im.alt=str(item.alt)||name;im.loading='lazy';im.decoding='async';
+    im.addEventListener('error',()=>{f.remove();section.hidden=!grid.childElementCount;},{once:true});
+    f.append(im);if(str(item.caption))f.append(make('figcaption',str(item.caption)));grid.append(f);im.src=path;
+  }
+  section.hidden=!grid.childElementCount;
+}
+function entries(id,section,items,kind){const box=$(id);box.replaceChildren();for(const item of Array.isArray(items)?items:[]){if(!item||!str(item.title))continue;const article=make('article');if(kind==='fact'&&str(item.value))article.append(make('p',str(item.value),'fact-value'));article.append(make('h3',str(item.title),kind==='fact'?'fact-title':'education-title'));if(str(item.detail))article.append(make('p',str(item.detail),kind==='fact'?'fact-detail':'education-detail'));box.append(article);}$(section).hidden=!box.childElementCount;}
+function render(a,p){const name=str(p.artist)||'Anel Forbes';const first=name.split(/\s+/)[0];document.title='About | '+name;put('about-edition',p.edition);put('about-footer',name+' / PORTFOLIO');put('about-greeting',str(a.greeting)||`Hello, I’m ${first}.`);const tagline=put('about-tagline',a.tagline);tagline.hidden=!str(a.tagline);const bio=$('about-biography');bio.replaceChildren();for(const part of (str(a.biography)||str(p.about)).split(/\n\s*\n/).filter(Boolean))bio.append(make('p',part));photo('portrait-one',a.primary_photo,a.primary_alt||name,a.primary_caption);photo('portrait-two',a.secondary_photo,a.secondary_alt||name,a.secondary_caption);additionalPhotos(a.additional_portraits,name);entries('about-facts','journey-section',a.milestones,'fact');entries('about-education','education-section',a.education,'education');entries('about-recognition','recognition-section',a.recognition,'education');put('about-interests',a.interests);$('interests-section').hidden=!str(a.interests);put('about-contact-text',p.contact);$('about-contact').hidden=!str(p.contact);$('contact-nav').hidden=!str(p.contact);const projects=(Array.isArray(p.categories)?p.categories.filter(c=>!c.hidden).flatMap(c=>c.projects||[]):p.projects||[]);$('recognition-nav').hidden=!projects.some(x=>x.featured&&x.recognition);$('about-status').hidden=true;$('about-content').hidden=false;}
+Promise.allSettled([get('data/about.json'),get('data/portfolio.json')]).then(([a,p])=>{if(a.status==='rejected'&&p.status==='rejected'){$('about-status').textContent='The about page could not be loaded. Please refresh.';return;}render(a.status==='fulfilled'?a.value:{},p.status==='fulfilled'?p.value:{});});
+})();
