@@ -42,3 +42,26 @@ body.flat-nav nav a,body.flat-nav .dialog-head button,body.flat-nav .viewer-cont
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 [hidden]{display:none!important}html{scroll-behavior:smooth}header,main,footer{min-width:0}.tile{color:var(--ink);font:inherit;width:100%;height:100%;cursor:pointer}.tile h3,.tile p{overflow-wrap:anywhere}.tile .thumb,.featured-img,.viewer-img{grid-template:minmax(0,1fr)/minmax(0,1fr)}.thumb img,.featured-img img,.viewer-img img{max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain}.thumb{height:clamp(200px,24vw,300px)}.viewer-img{height:min(55dvh,650px)}.art:before{inset:-30px -18px -32px}.art{min-width:0}.meta>*{min-width:0;overflow-wrap:anywhere}.section p{white-space:pre-line}.back-link{margin:24px 0 40px}#gallery{padding-bottom:60px}.dialog-head{position:sticky;top:-25px;background:#252521;padding:12px 0;z-index:2}.viewer-controls button:disabled{opacity:.4;cursor:default}.viewer-controls{flex-wrap:wrap}.project-desc,.slide-caption{white-space:pre-line}.slide-caption{font-size:14px;color:var(--muted);margin:12px 0}.thumbnail-strip{display:flex;gap:8px;overflow-x:auto;padding:8px 3px;justify-content:flex-start}.thumbnail-strip button{border:1px solid transparent;background:#1e1e1b;border-radius:7px;padding:3px;flex:0 0 72px;height:64px}.thumbnail-strip button[aria-current=true]{border-color:var(--accent)}.thumbnail-strip img{width:100%;height:100%;object-fit:contain;display:block}.empty-image{font-size:14px;color:var(--muted)}.recognition-entry{display:block;margin:14px 0;color:var(--ink)}.recognition-entry button{background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:4px}.skip{position:absolute;top:-100px;left:15px}.skip:focus{top:10px;background:var(--bg);padding:12px;z-index:10}body.modal-open{overflow:hidden}footer{padding-bottom:35px}#contact-text{white-space:pre-wrap;overflow-wrap:anywhere}.hero h1{overflow-wrap:normal}.status{color:var(--muted)}@media(max-width:700px){.art:before{inset:-15px 0}.thumb{height:250px}footer{padding-bottom:30px;flex-wrap:wrap}.dialog-head{top:-15px}dialog{padding:15px}.viewer-img{height:min(48dvh,500px)}.viewer-controls{gap:12px}.hero h1{font-size:25vw}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* 4.1 — fluid canvas and intrinsic-ratio masonry galleries. */
+:root{--gallery-gap:clamp(18px,1.7vw,32px);--gallery-row:4px}
+header,main,footer{width:calc(100% - clamp(36px,8vw,144px));max-width:none}
+.hero-content{gap:clamp(28px,6vw,120px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.intro{max-width:29ch;font-size:clamp(25px,2.65vw,58px)}
+.art{height:clamp(300px,27vw,550px)}
+.featured{gap:clamp(26px,5vw,100px);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.featured-img{height:clamp(280px,28vw,580px)}
+#feature-text,#about-text,.credentials{max-width:65ch}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gallery-gap);align-items:start}
+.tiles.masonry{grid-auto-rows:var(--gallery-row);row-gap:0;grid-auto-flow:row dense}
+.tiles.masonry>.tile{grid-row-end:span var(--masonry-span,1)}
+.tiles>.tile{height:auto;min-width:0;align-self:start;display:flex;flex-direction:column;padding:clamp(12px,1vw,20px);text-align:left;box-shadow:none}
+.tiles .tile .thumb{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;padding:0;background:#1e1e1b;overflow:hidden;border-radius:10px;}
+.tiles .tile .thumb img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;border-radius:0;}
+.tiles .tile .thumb img[hidden]{display:none!important}
+.tiles .tile .thumb:has(.empty-image){min-height:100px;display:grid;place-items:center}
+.tiles .tile h3{font-size:clamp(21px,1.75vw,32px);margin:16px 0 6px;line-height:1.16}
+.tiles .tile p{font-size:clamp(14px,1vw,16px)}
+@media(min-width:1350px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:clamp(245px,19vw,340px)}.section{padding-top:clamp(76px,6vw,120px)} }
+@media(max-width:700px){header,main,footer{width:calc(100% - 36px)}.hero-content,.featured{grid-template-columns:minmax(0,1fr);gap:24px}.tiles{grid-template-columns:minmax(0,1fr)}.art{height:285px}.featured-img{height:270px}.tiles .tile h3{font-size:24px}.intro{font-size:clamp(25px,6vw,36px)}}
