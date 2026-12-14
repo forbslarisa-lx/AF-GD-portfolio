@@ -1,7 +1,7 @@
 {
   "greeting": "",
   "tagline": "Artist. Designer. Visual explorer.",
-  "biography": "I'm a graphic design student and published artist based in Michigan. My creative journey began with eight years of classical art school training, which I completed with a diploma. This foundation continues to shape how I approach composition, color, form, and visual storytelling.\n\nHaving experienced different cultures and educational environments, I bring a multicultural perspective to my creative practice. I'm currently studying Graphic Design at Kellogg Community College, exploring the intersection of traditional artistic techniques and contemporary visual communication.",
+  "biography": "I'm a graphic design student and published artist based in Michigan. My creative journey began with eight years of classical art school training, which I completed with a diploma. This foundation continues to shape how I approach composition, color, form, texture, and visual storytelling.\n\nGrowing up across cultures and traveling extensively throughout Europe and the United States has given me the opportunity to experience the world through an artistic lens. From historic architecture and urban landscapes to diverse natural environments, I've been able to observe firsthand how light, color, form, texture, and cultural traditions shape the visual character of different places.\n\nThese experiences have broadened my visual vocabulary and continue to inform my creative practice, bringing a multicultural perspective to the way I approach design.\n\nI'm currently studying Graphic Design at Kellogg Community College, exploring the intersection of traditional artistic techniques and contemporary visual communication.",
   "primary_photo": "/AF-GD-portfolio/images/photo_5228841478946233699_y.jpg",
   "primary_alt": "Anel in a city setting, wearing sunglasses",
   "primary_caption": "",
@@ -36,5 +36,6 @@
       "detail": "November 2026 · Artwork selected from student submissions and reproduced as printed postcards by Kellogg Community College."
     }
   ],
-  "interests": "I'm particularly drawn to expressive linework, intricate patterns, hatching, typography, and the visual interpretation of stories and ideas."
+  "interests": "I'm particularly drawn to expressive linework, intricate patterns, hatching, typography, and the visual interpretation of stories and ideas.",
+  "additional_portraits": []
 }
