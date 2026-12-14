@@ -1,0 +1,45 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id), D=$('dialog');
+const n=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
+const safe=src=>{if(typeof src!=='string')return '';const p=src.replace(/^\/?AF-GD-portfolio\//,'').replace(/^\//,'');return /^images\//.test(p)&&!p.split('/').includes('..')&&!/[\\?#]/.test(p)?p:'';};
+function picture(src,alt,loading='lazy'){const i=n('img');i.alt=alt||'';i.loading=loading;i.decoding='async';if(safe(src))i.src=safe(src);else i.hidden=true;i.addEventListener('error',()=>{i.hidden=true;const parent=i.parentElement;if(parent&&!parent.querySelector('.empty-image'))parent.append(n('span','Image unavailable','empty-image'));},{once:true});return i;}
+const text=(id,v)=>$(id).textContent=v||'';
+let data,cats=[],all=[],active=null,slides=[],index=0,focusBefore=null;
+function card(title,desc,src,number,fn){const b=n('button',null,'tile');b.type='button';const h=n('div',null,'tile-head');h.append(n('span',number),n('span','↗'));const t=n('div',null,'thumb');t.append(picture(src,title,'eager'));b.append(h,t,n('h3',title));if(desc)b.append(n('p',desc));b.onclick=fn;return b;}
+// Measure the full card, including its natural-ratio image and title. No CMS fields needed.
+const masonryStates=new WeakMap();
+function masonry(grid){
+  if(!('ResizeObserver' in window))return;
+  let state=masonryStates.get(grid);
+  if(!state){
+    let frame=0;
+    const layout=()=>{
+      frame=0;if(!grid.getClientRects().length)return;
+      const style=getComputedStyle(grid),unit=parseFloat(style.getPropertyValue('--gallery-row'))||4;
+      const gap=parseFloat(style.columnGap)||24;
+      for(const tile of grid.children){
+        const span=Math.max(1,Math.ceil((tile.getBoundingClientRect().height+gap)/unit));
+        const value=String(span);if(tile.style.getPropertyValue('--masonry-span')!==value)tile.style.setProperty('--masonry-span',value);
+      }
+    };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(layout);};
+    state={observer:new ResizeObserver(schedule),schedule};masonryStates.set(grid,state);
+  }
+  state.observer.disconnect();grid.classList.add('masonry');
+  state.observer.observe(grid);
+  for(const tile of grid.children)state.observer.observe(tile);
+  state.schedule();
+}
+function gallery(c){location.hash='category='+encodeURIComponent(c.title);}
+function route(){const h=location.hash;let c;try{if(h.startsWith('#category='))c=cats.find(x=>x.title===decodeURIComponent(h.slice(10)));}catch{}if(D.open)D.close();const was=!$('gallery').hidden;$('home').hidden=!!c;$('gallery').hidden=!c;if(c){text('gallery-label','/ '+String(cats.indexOf(c)+1).padStart(2,'0')+'  COLLECTION');text('gallery-title',c.title);text('gallery-desc',c.description);const g=$('gallery-projects');g.replaceChildren();c.projects.forEach((p,i)=>g.append(card(p.title,[p.year,p.status,p.recognition?'Published work':''].filter(Boolean).join(' · ')||'View project',p.cover,String(i+1).padStart(2,'0'),()=>viewer(p))));masonry(g);document.title=c.title+' | '+data.artist;window.scrollTo(0,0);}else{masonry($('categories'));document.title=data.artist+' | Graphic Design';if(was||h)requestAnimationFrame(()=>{const t=$(h.slice(1));if(t&&!t.hidden)t.scrollIntoView();else if(was)window.scrollTo(0,0);});}}
+function viewer(p){active=p;index=0;slides=[{image:p.cover,alt:p.cover_alt||p.title,caption:p.cover_caption},...(Array.isArray(p.sections)?p.sections:[]).filter(b=>safe(b.image))];focusBefore=document.activeElement;draw();if(!D.open)D.showModal();document.body.classList.add('modal-open');D.scrollTop=0;$('close').focus();}
+function draw(){const out=$('content');out.replaceChildren(n('h2',active.title,'dialog-title'));const meta=[active.kind,active.year,active.status,active.tools].filter(Boolean).join(' · ');if(meta)out.append(n('p',meta,'label'));if(active.description)out.append(n('p',active.description,'muted project-desc'));const s=slides[index],box=n('div',null,'viewer-img');box.append(picture(s.image,s.alt||s.heading||active.title,'eager'));out.append(box);if(slides.length>1){const row=n('div',null,'viewer-controls'),prev=n('button','←'),next=n('button','→'),count=n('span',`${index+1} / ${slides.length}`);prev.type=next.type='button';prev.setAttribute('aria-label','Previous image');next.setAttribute('aria-label','Next image');count.setAttribute('aria-live','polite');prev.onclick=()=>move(-1,'Previous image');next.onclick=()=>move(1,'Next image');row.append(prev,count,next);out.append(row);const strip=n('div',null,'thumbnail-strip');slides.forEach((slide,i)=>{const b=n('button');b.type='button';b.setAttribute('aria-label',`Image ${i+1}`);b.setAttribute('aria-current',String(i===index));b.append(picture(slide.image,''));b.onclick=()=>{index=i;draw();out.querySelector(`[aria-label="Image ${i+1}"]`)?.focus();};strip.append(b);});out.append(strip);}if(s.heading||s.caption||s.text)out.append(n('p',[s.heading,s.caption,s.text].filter(Boolean).join('\n'),'slide-caption'));for(const b of active.sections||[])if(!safe(b.image)&&(b.heading||b.text))out.append(n('p',[b.heading,b.text].filter(Boolean).join('\n'),'project-desc'));if(active.recognition)out.append(n('p',active.recognition,'muted'));}
+function move(dir,label){if(!active||slides.length<2)return;index=(index+dir+slides.length)%slides.length;draw();if(label)$('content').querySelector(`[aria-label="${label}"]`)?.focus();}
+$('close').onclick=()=>D.close();D.addEventListener('close',()=>{document.body.classList.remove('modal-open');active=null;if(focusBefore?.isConnected)focusBefore.focus();});D.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}});
+D.addEventListener('click',e=>{if(e.target===D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close();}});
+function render(d){data=d;for(const [key,id] of Object.entries({artist:'artist',role:'role',location:'location',edition:'edition',intro:'intro-text',hero_caption:'hero-caption',work_text:'work-text',about:'about-text',contact:'contact-text'}))text(id,d[key]);text('footer-name',d.artist+' / PORTFOLIO');const hero=$('hero-image');if(safe(d.hero_image))hero.src=safe(d.hero_image);hero.alt=d.hero_alt||'';$('hero-caption').hidden=!d.hero_caption;$('contact').hidden=!d.contact?.trim();$('nav-contact').hidden=$('contact').hidden;
+// Read legacy data as a fallback, so a staged upload does not blank the site.
+let raw=Array.isArray(d.categories)?d.categories:[];if(!raw.length&&Array.isArray(d.projects)){const grouped=new Map();for(const p of d.projects){const name=p.category||p.title;if(!grouped.has(name))grouped.set(name,{title:name,projects:[]});grouped.get(name).projects.push(p);}raw=[...grouped.values()];}
+cats=raw.filter(c=>c.title&&!c.hidden).map(c=>({...c,projects:(Array.isArray(c.projects)?c.projects:[]).filter(p=>p.title&&safe(p.cover))})).filter(c=>c.projects.length);all=cats.flatMap(c=>c.projects);const grid=$('categories');grid.replaceChildren();cats.forEach((c,i)=>grid.append(card(c.title,c.description,safe(c.cover)?c.cover:c.projects[0].cover,String(i+1).padStart(2,'0')+' / '+c.projects.length+(c.projects.length===1?' PROJECT':' PROJECTS'),()=>gallery(c))));masonry(grid);const f=all.find(p=>p.featured&&p.recognition);$('recognition').hidden=!f;document.querySelector('nav a[href="#recognition"]').hidden=!f;if(f){$('feature-image').src=safe(f.cover);$('feature-image').alt=f.cover_alt||f.title;text('feature-label','PUBLISHED WORK'+(f.year?' / '+f.year:''));text('feature-title','Selected for publication.');text('feature-text',f.recognition);$('feature-open').onclick=()=>viewer(f);}const cred=$('credentials');cred.replaceChildren();if(d.training)cred.append(n('p',d.training));for(const p of all.filter(p=>p.recognition)){const entry=n('div',null,'recognition-entry'),b=n('button',p.title+' ↗');b.type='button';b.onclick=()=>viewer(p);entry.append(b,n('p',p.recognition,'muted'));cred.append(entry);}text('load-status',cats.length?'':'No projects yet.');$('load-status').hidden=!!cats.length;window.addEventListener('hashchange',route);route();}
+fetch('data/portfolio.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Portfolio unavailable');return r.json();}).then(render).catch(e=>{text('load-status','Portfolio could not be loaded. Please refresh.');console.error(e);});
+})();
