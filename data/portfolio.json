@@ -9,16 +9,20 @@
   "hero_alt": "Graphic motif derived from Anel Forbes’ original artwork",
   "work_text": "Design projects, visual explorations and creative studies.",
   "about": "I’m a graphic design student and published artist at Kellogg Community College. My creative practice brings together classical artistic foundations, illustration, typography and a multicultural perspective on design.",
-  "contact": "",
+  "hero_caption": "/ 01  GRAPHIC FORM STUDY",
+  "training": "8 years of classical art school training, completed with a diploma.",
   "categories": [
     {
       "title": "Editorial & Publication Design",
       "description": "Book covers, typography & layout",
+      "hidden": false,
       "projects": [
         {
           "title": "Crime and Punishment",
           "cover": "/AF-GD-portfolio/images/crime-cover.jpg",
           "description": "Book jacket design for Fyodor Dostoevsky’s novel, combining classical typography and graphic illustration.",
+          "kind": "Academic",
+          "featured": false,
           "sections": [
             {
               "heading": "Spine",
@@ -30,57 +34,66 @@
               "image": "/AF-GD-portfolio/images/crime-back.jpg",
               "alt": "Back cover"
             }
-          ],
-          "kind": "Academic"
+          ]
         },
         {
           "title": "Maya Angelou — Poetry Book",
           "cover": "/AF-GD-portfolio/images/poetry-cover.jpg",
           "description": "A poetry booklet combining cover illustration, typography and interior page layout.",
+          "kind": "Academic",
+          "featured": false,
           "sections": [
             {
               "heading": "Interior spread",
               "image": "/AF-GD-portfolio/images/poetry-spread.jpg",
               "alt": "Interior spread"
             }
-          ],
-          "kind": "Academic"
+          ]
+        },
+        {
+          "title": "Gothic Architecture Magazine Article",
+          "cover": "/AF-GD-portfolio/images/arch book layout.jpg",
+          "year": "2026",
+          "featured": false
         }
       ]
     },
     {
       "title": "Advertising & Marketing Design",
       "description": "Promotional graphics & visual campaigns",
+      "hidden": false,
       "projects": [
         {
           "title": "Vampire Blood",
           "cover": "/AF-GD-portfolio/images/vampire-blood.jpg",
           "description": "A promotional poster concept for Bath & Body Works’ Vampire Blood fragrance, using Gothic typography and decorative framing.",
-          "sections": [],
-          "kind": "Academic / concept project"
+          "kind": "Academic / concept project",
+          "featured": false
         }
       ]
     },
     {
       "title": "Brand Identity & Visual Exploration",
       "description": "Patterns, symbols & graphic systems",
+      "hidden": false,
       "projects": [
         {
           "title": "Graphic Form & Symbol Studies",
           "cover": "/AF-GD-portfolio/images/photo_5262928667279566155_w.jpg",
           "description": "An exploration of two-dimensional graphic forms, contrast and positive and negative space.",
-          "sections": []
+          "featured": false
         },
         {
           "title": "The Yellow Wallpaper",
           "cover": "/AF-GD-portfolio/images/yellow-wallpaper.jpg",
           "description": "A repeating wallpaper design inspired by the literary work.",
-          "sections": []
+          "featured": false
         },
         {
           "title": "Pattern & Texture Studies",
           "cover": "/AF-GD-portfolio/images/photo_5321526465172020185_w.jpg",
           "description": "Explorations of visual texture, pattern and repetition.",
+          "featured": false,
           "sections": [
             {
               "heading": "Abstract pattern exploration",
@@ -93,11 +106,16 @@
     {
       "title": "Illustration & Visual Storytelling",
       "description": "Conceptual illustration & visual narratives",
+      "hidden": false,
       "projects": [
         {
           "title": "The Great Wave — Complementary Color Study",
           "cover": "/AF-GD-portfolio/images/kcc-postcard-front.jpg",
           "description": "A complementary-color reinterpretation of Katsushika Hokusai’s The Great Wave off Kanagawa, selected from student submissions for publication by Kellogg Community College.",
+          "year": "2026",
+          "kind": "Academic",
+          "recognition": "Kellogg Community College · KCC Postcard Project · November 2026. Published under the name Anel Forbes.",
+          "featured": true,
           "sections": [
             {
               "heading": "Original artwork",
@@ -109,36 +127,35 @@
               "image": "/AF-GD-portfolio/images/kcc-postcard-back.jpg",
               "alt": "Printed postcard reverse crediting Anel Forbes"
             }
-          ],
-          "year": "2026",
-          "kind": "Academic",
-          "featured": true,
-          "recognition": "Kellogg Community College · KCC Postcard Project · November 2026. Published under the name Anel Forbes."
+          ]
         },
         {
           "title": "Immigration — A Visual Exploration",
           "cover": "/AF-GD-portfolio/images/immigration-painting.jpg",
           "description": "A social-issues project exploring immigration through the symbolism of the Statue of Liberty, developed from an initial sketch into a painted composition.",
+          "kind": "Academic",
+          "status": "Work in progress",
+          "featured": false,
           "sections": [
             {
               "heading": "Initial sketch",
               "image": "/AF-GD-portfolio/images/immigration-sketch.jpg",
               "alt": "Initial sketch"
             }
-          ],
-          "kind": "Academic",
-          "status": "Work in progress"
+          ]
         }
       ]
     },
     {
       "title": "Sketchbook & Creative Explorations",
       "description": "Drawing, studies & creative experiments",
+      "cover": "/AF-GD-portfolio/images/drapery-study.jpg",
+      "hidden": false,
       "projects": [
         {
           "title": "Landscape Studies",
           "cover": "/AF-GD-portfolio/images/photo_5316724597242067430_y.jpg",
-          "description": "",
+          "featured": false,
           "sections": [
             {
               "heading": "Landscape sketch",
@@ -150,7 +167,7 @@
         {
           "title": "Still Life Studies",
           "cover": "/AF-GD-portfolio/images/photo_5280819448036578290_y.jpg",
-          "description": "",
+          "featured": false,
           "sections": [
             {
               "heading": "Floral still life",
@@ -165,18 +182,14 @@
         {
           "title": "Portrait & Color Study",
           "cover": "/AF-GD-portfolio/images/photo_5343738429705410700_y.jpg",
-          "description": "",
-          "sections": []
+          "featured": false
         },
         {
           "title": "Drapery Study",
           "cover": "/AF-GD-portfolio/images/drapery-study.jpg",
-          "sections": []
+          "featured": false
         }
-      ],
-      "cover": "/AF-GD-portfolio/images/drapery-study.jpg"
+      ]
     }
-  ],
-  "hero_caption": "/ 01  GRAPHIC FORM STUDY",
-  "training": "8 years of classical art school training, completed with a diploma."
+  ]
 }
