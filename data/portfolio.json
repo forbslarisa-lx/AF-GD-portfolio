@@ -149,18 +149,35 @@
     {
       "title": "Sketchbook & Creative Explorations",
       "description": "Drawing, studies & creative experiments",
-      "cover": "/AF-GD-portfolio/images/drapery-study.jpg",
+      "cover": "/AF-GD-portfolio/images/IMG_20261214_121718_edit_41370924965561.jpg",
       "hidden": false,
       "projects": [
         {
           "title": "Landscape Studies",
-          "cover": "/AF-GD-portfolio/images/photo_5316724597242067430_y.jpg",
-          "featured": false,
+          "cover": "/AF-GD-portfolio/images/IMG_20261214_121718_edit_41370924965561.jpg",
+          "cover_alt": "Venezie, 2024",
+          "featured": true,
           "sections": [
             {
-              "heading": "Landscape sketch",
+              "heading": "Backyard MI",
               "image": "/AF-GD-portfolio/images/photo_5280625775076308572_y.jpg",
               "alt": "Landscape sketch"
+            },
+            {
+              "heading": "London Citiscape",
+              "image": "/AF-GD-portfolio/images/IMG_20261214_121215.jpg"
+            },
+            {
+              "heading": "Venetian canal",
+              "image": "/AF-GD-portfolio/images/IMG_20261214_121711_edit_41322096217131.jpg"
+            },
+            {
+              "heading": "Parisian rooftops",
+              "image": "/AF-GD-portfolio/images/IMG_20261214_121016_edit_41057230659359.jpg"
+            },
+            {
+              "heading": "Forest Lake",
+              "image": "/AF-GD-portfolio/images/IMG_20261214_121518_edit_41193152229650.jpg"
             }
           ]
         },
