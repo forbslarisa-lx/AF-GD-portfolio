@@ -131,3 +131,49 @@ content:
           type: string
         - name: text
           type: text
+- name: about_page
+  label: About Me Editor
+  type: file
+  path: data/about.json
+  fields:
+  - {name: greeting, label: Custom greeting (optional), type: string}
+  - {name: tagline, label: Short introduction (optional), type: string}
+  - {name: biography, label: Biography, type: text}
+  - {name: primary_photo, label: Main portrait (optional), type: image}
+  - {name: primary_alt, label: Main photo description, type: string}
+  - {name: primary_caption, label: Main photo caption (optional), type: string}
+  - {name: secondary_photo, label: Second portrait (optional), type: image}
+  - {name: secondary_alt, label: Second photo description, type: string}
+  - {name: secondary_caption, label: Second photo caption (optional), type: string}
+  - name: milestones
+    label: Creative journey highlights (optional)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - {name: value, label: Large number or short label, type: string}
+    - {name: title, type: string, required: true}
+    - {name: detail, type: text}
+  - name: education
+    label: Education (optional)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - {name: title, type: string, required: true}
+    - {name: detail, type: text}
+  - name: recognition
+    label: Recognition and publications (optional)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - {name: title, type: string, required: true}
+    - {name: detail, type: text}
+  - {name: interests, label: Creative interests (optional), type: text}

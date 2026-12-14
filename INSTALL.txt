@@ -1,0 +1,3 @@
+1. Upload data/about.json into the existing data folder. Do not replace data/portfolio.json.
+2. Upload index.html, about.html, about-v45.css, about-v45.js and .pages.yml to the repository root.
+3. Commit each upload. After Pages deploys, open About and refresh Pages CMS. Existing images, galleries and project data are unchanged.
