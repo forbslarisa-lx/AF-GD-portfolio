@@ -1,0 +1,40 @@
+{
+  "greeting": "",
+  "tagline": "Artist. Designer. Visual explorer.",
+  "biography": "I'm a graphic design student and published artist based in Michigan. My creative journey began with eight years of classical art school training, which I completed with a diploma. This foundation continues to shape how I approach composition, color, form, and visual storytelling.\n\nHaving experienced different cultures and educational environments, I bring a multicultural perspective to my creative practice. I'm currently studying Graphic Design at Kellogg Community College, exploring the intersection of traditional artistic techniques and contemporary visual communication.",
+  "primary_photo": "/AF-GD-portfolio/images/photo_5228841478946233699_y.jpg",
+  "primary_alt": "Anel in a city setting, wearing sunglasses",
+  "primary_caption": "",
+  "secondary_photo": "/AF-GD-portfolio/images/photo_5805209155013381736_y.jpg",
+  "secondary_alt": "Anel standing by the water in a city setting",
+  "secondary_caption": "",
+  "milestones": [
+    {
+      "value": "08",
+      "title": "Years of classical art training",
+      "detail": "Completed with a diploma."
+    },
+    {
+      "value": "2026",
+      "title": "Published artist",
+      "detail": "KCC Postcard Project."
+    }
+  ],
+  "education": [
+    {
+      "title": "Kellogg Community College",
+      "detail": "Graphic Design · Associate of Applied Science (in progress)"
+    },
+    {
+      "title": "Classical art school",
+      "detail": "Eight years of study · Diploma completed"
+    }
+  ],
+  "recognition": [
+    {
+      "title": "KCC Postcard Project",
+      "detail": "November 2026 · Artwork selected from student submissions and reproduced as printed postcards by Kellogg Community College."
+    }
+  ],
+  "interests": "I'm particularly drawn to expressive linework, intricate patterns, hatching, typography, and the visual interpretation of stories and ideas."
+}
