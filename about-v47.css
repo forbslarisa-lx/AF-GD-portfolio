@@ -1,0 +1,41 @@
+/* 4.5 Behind the Work — scoped editorial biography. */
+.about-more,.about-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;padding:11px 18px;border:1px solid #ffffff09;background:#22221f;box-shadow:inset 0 2px 4px #10100e66,inset 0 -1px 1px #e4d9bf12;color:var(--ink);text-decoration:none;line-height:1.4;font-size:15px;min-height:44px}
+.about-more{margin-top:22px}.about-more:hover,.about-button:hover{background:#2c2c27;color:#e9dfca;text-decoration:none}.about-page nav a[aria-current=page]{color:var(--accent);box-shadow:inset 0 2px 5px #10100e99,inset 0 -1px 1px #e4d9bf22}.about-page #about-main{padding:24px 0 70px}.about-page #about-status{color:var(--muted);margin:30px 0}.about-page .about-hero{padding:clamp(36px,5vw,86px) 0 0}.about-page h1{font-size:clamp(52px,8vw,150px);font-weight:500;letter-spacing:-.075em;line-height:.96;margin:0 0 clamp(28px,4vw,70px);overflow-wrap:anywhere}.about-page .about-editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(26px,6vw,110px);align-items:start}.about-page .about-editorial:has(#portrait-one[hidden]){grid-template-columns:minmax(0,1fr)}.about-page .about-photo{margin:0;min-width:0}.about-page .about-photo img{width:100%;height:auto;max-height:75vh;object-fit:contain;object-position:left center;display:block;border-radius:12px;background:transparent}.about-page .about-photo figcaption{font-size:13px;color:var(--muted);margin:10px 0;white-space:pre-line}.about-page .second-photo{max-width:75%;margin:32px 0 0 auto}.about-page .second-photo img{max-height:48vh}.about-page .about-story{min-width:0}.about-page .about-tagline{font-size:clamp(25px,3.1vw,48px);letter-spacing:-.045em;line-height:1.15;margin:0 0 24px;max-width:25ch}.about-page .about-copy{font-size:clamp(17px,1.3vw,21px);max-width:60ch;line-height:1.65;overflow-wrap:anywhere}.about-page .about-copy p{margin:0 0 18px;white-space:pre-line}.about-page .about-section{padding:clamp(58px,7vw,120px) 0 0}.about-page .about-section h2{font-size:clamp(36px,5vw,80px);margin:0 0 30px}.about-page .about-facts,.about-page .education-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,88px)}.about-page .fact-value{font-size:clamp(44px,7vw,112px);letter-spacing:-.06em;color:var(--accent);line-height:1;margin:0 0 12px}.about-page .fact-title,.about-page .education-title{font-size:clamp(21px,2vw,30px);line-height:1.18;font-weight:500;margin:0 0 9px;letter-spacing:-.025em;overflow-wrap:anywhere}.about-page .fact-detail,.about-page .education-detail{color:var(--muted);white-space:pre-line;margin:0;max-width:48ch;overflow-wrap:anywhere}.about-page .interest-copy,.about-page #about-contact-text{white-space:pre-line}.about-page #about-content>.about-button{margin-top:clamp(40px,6vw,90px)}.about-page footer{margin-top:15px}.about-page [hidden]{display:none!important}
+@media(max-width:760px){.about-page .about-editorial,.about-page .about-facts,.about-page .education-grid{grid-template-columns:minmax(0,1fr);gap:28px}.about-page .about-photo img{max-height:none}.about-page .second-photo{max-width:90%;margin:20px 0 0 auto}.about-page .second-photo img{max-height:none}.about-page #about-main{padding-bottom:38px}.about-page .about-section{padding-top:56px}}
+
+/* 4.6 — optional personal photo wall, with natural aspect ratios. */
+.about-page .portrait-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(20px,3vw,48px)}
+.about-page .portrait-gallery .about-photo img{width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;border-radius:12px}
+@media(min-width:1350px){.about-page .portrait-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.about-page .portrait-gallery{grid-template-columns:minmax(0,1fr)}}
+
+/* 4.7 — editorial portrait: all content still comes from the existing CMS. */
+.about-page .about-editorial{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,5vw,88px);max-width:1560px;margin-inline:auto;align-items:start}
+.about-page #portrait-one{display:flex;flex-direction:column;align-items:center;justify-self:center;width:100%}
+.about-page #portrait-one img{width:min(100%,calc(var(--portrait-ratio,.65) * clamp(480px,68vw,790px)));height:auto;max-width:100%;max-height:none;object-fit:contain;object-position:center}
+.about-page #portrait-one figcaption{align-self:flex-start}
+.about-page .about-story{max-width:790px;width:100%}
+.about-page .about-copy{max-width:65ch;font-size:clamp(16px,1.24vw,20px);line-height:1.6}
+.about-page .about-tagline{font-size:clamp(26px,2.8vw,44px);margin-bottom:20px}
+.about-page .journey-inline{padding-top:clamp(14px,2vw,30px)}
+.about-page .journey-inline h2.label{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:600;line-height:1.4;margin:0 0 15px}
+.about-page .journey-inline .about-facts{gap:clamp(16px,2.5vw,36px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-page .journey-inline .fact-value{font-size:clamp(40px,4.8vw,76px);margin:0 0 8px}
+.about-page .journey-inline .fact-title{font-size:clamp(16px,1.5vw,23px);margin:0 0 5px}
+.about-page .fact-detail,.about-page .education-detail{font-size:clamp(14px,1.1vw,17px);line-height:1.55}
+.about-page .about-section{padding-top:clamp(50px,5.5vw,100px)}
+.about-page .about-section h2{font-size:clamp(34px,4.1vw,67px);margin:0 0 clamp(18px,2vw,30px)}
+.about-page .portrait-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,30px);align-items:start}
+.about-page .portrait-gallery .about-photo img{width:100%;height:auto;max-height:none;object-fit:contain}
+.about-page .about-credentials{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,6vw,100px);align-items:start;padding-top:clamp(50px,5.5vw,100px)}
+.about-page .about-credentials:has(>section[hidden]){grid-template-columns:minmax(0,1fr)}
+.about-page .about-credentials .about-section{padding:0;min-width:0}
+.about-page .about-credentials .education-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+.about-page .about-credentials .education-title{font-size:clamp(19px,1.7vw,27px)}
+.about-page .interest-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,85px);align-items:center}
+.about-page .interest-art{min-height:clamp(160px,16vw,280px);border-radius:12px;background:linear-gradient(90deg,#242421 0%,#24242128 22%,#24242110 75%,#242421 100%),linear-gradient(0deg,#242421 0%,#24242100 24%,#24242100 76%,#242421 100%),url('images/drapery-study.jpg') 64% 47% / 155% auto no-repeat;opacity:.43;filter:grayscale(.65);pointer-events:none}
+.about-page #about-content>.about-button{margin-top:clamp(28px,4vw,65px)}
+@media(min-width:1050px){.about-page .portrait-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1450px){.about-page .portrait-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.about-page .about-editorial,.about-page .about-credentials,.about-page .interest-layout{grid-template-columns:minmax(0,1fr);gap:28px}.about-page #portrait-one{max-width:480px}.about-page #portrait-one img{width:min(100%,calc(var(--portrait-ratio,.65) * 650px));max-height:none}.about-page .about-story{max-width:none}.about-page .about-credentials{gap:42px}.about-page .interest-art{min-height:160px}.about-page .journey-inline .about-facts{gap:18px}.about-page .about-section{padding-top:48px}}
+@media(max-width:460px){.about-page .portrait-gallery{grid-template-columns:minmax(0,1fr)}.about-page #portrait-one img{width:100%;max-height:none}.about-page .journey-inline .fact-value{font-size:40px}}
